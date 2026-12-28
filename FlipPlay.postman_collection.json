@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "FlipPlay UAP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {"mode":"raw","raw":"{\n  \"name\": \"UAP User\",\n  \"email\": \"uap-user@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"user\"\n}"}
+          }
+        },
+        {
+          "name": "Login Creator",
+          "event": [{"listen":"test","script":{"exec":["const json = pm.response.json();","if (json.token) pm.collectionVariables.set('token', json.token);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {"mode":"raw","raw":"{\n  \"email\": \"creator@flipplay.local\",\n  \"password\": \"password123\"\n}"}
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "item": [
+        {
+          "name": "List Media",
+          "request": {"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"{{baseUrl}}/api/media"}
+        },
+        {
+          "name": "Detail Media",
+          "request": {"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"{{baseUrl}}/api/media/1"}
+        },
+        {
+          "name": "Create Media",
+          "request": {
+            "method":"POST",
+            "header":[{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"{{baseUrl}}/api/media",
+            "body":{"mode":"formdata","formdata":[
+              {"key":"title","value":"UAP Demo Media","type":"text"},
+              {"key":"type","value":"Anime","type":"text"},
+              {"key":"genre","value":"Action","type":"text"},
+              {"key":"description","value":"Created via Postman.","type":"text"},
+              {"key":"aura","value":"High Energy","type":"text"}
+            ]}
+          }
+        },
+        {
+          "name": "Update Media",
+          "request": {
+            "method":"PATCH",
+            "header":[{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"{{baseUrl}}/api/media/1",
+            "body":{"mode":"urlencoded","urlencoded":[
+              {"key":"title","value":"Neon Ronin Updated","type":"text"}
+            ]}
+          }
+        },
+        {
+          "name": "Delete Media",
+          "request": {
+            "method":"DELETE",
+            "header":[{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"{{baseUrl}}/api/media/1"
+          }
+        }
+      ]
+    }
+  ]
+}

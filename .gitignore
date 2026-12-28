@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+backend/.env
+backend/vendor/
+backend/node_modules/
+backend/public/storage
+backend/storage/*.key
+backend/storage/logs/*
+__pycache__/
+*.log
