@@ -1,69 +1,94 @@
-# FlipPlay Demo
+# FlipPlay
 
-## Deskripsi
+FlipPlay adalah aplikasi demonstrasi hiburan digital yang menggabungkan anime, drama, manga, dan novel dalam satu frontend. Project ini mengintegrasikan frontend statis, REST API Laravel, autentikasi JWT, role-based access, MySQL, pencarian/filter, dan upload cover.
 
-FlipPlay adalah aplikasi demo streaming dan reading entertainment. Repository ini berisi frontend statis serta backend Laravel untuk data media, autentikasi JWT, role creator/user, dan upload cover.
+## Persiapan
 
-## Menjalankan secara lokal
+- PHP 8.2 atau lebih baru
+- Composer
+- MySQL/MariaDB XAMPP
+- Python 3 (untuk server frontend statis)
 
-1. Start MySQL (currently tested with the active MySQL 8 server on port 3306).
-2. Create database `flipplay`.
-3. Backend:
+## Konfigurasi database
+
+Buat database `flipplay` melalui phpMyAdmin atau terminal MySQL:
+
+```sql
+CREATE DATABASE flipplay CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Pastikan backend dapat terhubung ke MySQL melalui `backend/.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=flipplay
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+## Menjalankan backend
 
 ```powershell
 cd backend
-copy .env.example .env
+composer install
+Copy-Item .env.example .env
 php artisan key:generate
 php artisan jwt:secret
+php artisan config:clear
 php artisan migrate:fresh --seed
 php artisan storage:link
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-4. Frontend:
+Backend aktif di `http://127.0.0.1:8000`.
+
+## Menjalankan frontend
+
+Terminal baru:
 
 ```powershell
 cd ..
 python -m http.server 8080
 ```
 
-Open `http://127.0.0.1:8080`.
+Buka `http://127.0.0.1:8080`.
 
-## Fitur dan cara penggunaan
+## Akun demo
 
-- **Discover/The Vibe Grid:** memuat media dari API dan dapat dicari serta difilter berdasarkan Aura.
-- **Login:** gunakan akun user atau creator pada dialog sign-in.
-- **Creator Studio:** hanya ditampilkan untuk role creator dan dapat membuat media beserta cover.
-- **JWT:** token disimpan di localStorage frontend dan dikirim ke protected route melalui Bearer Token.
-- **Database:** data media dan user tersimpan di MySQL.
+| Role | Email | Password |
+|---|---|---|
+| User | `user@flipplay.local` | `password123` |
+| Creator | `creator@flipplay.local` | `password123` |
 
-## API yang tersedia
+## Fitur
 
-| Method | Endpoint | Auth/Role | Deskripsi |
+- Landing page dan navigasi responsif.
+- Light/dark theme.
+- The Vibe Grid dengan pencarian judul, filter format/genre pada card, dan filter Aura.
+- Sign-in berbasis JWT melalui backend.
+- Akun dropdown untuk melihat identitas dan logout.
+- Creator Studio yang hanya ditampilkan untuk role creator.
+- Tambah media beserta genre, aura, deskripsi, dan cover.
+- CRUD media melalui REST API dengan middleware autentikasi dan role.
+- Penyimpanan data media dan user di MySQL.
+- Upload cover melalui Laravel public storage.
+- Pengujian endpoint melalui `FlipPlay.postman_collection.json`.
+
+## Endpoint API
+
+| Method | Endpoint | Autentikasi | Deskripsi |
 |---|---|---|---|
-| POST | /api/auth/register | Public | Registrasi user |
-| POST | /api/auth/login | Public | Login dan menerima JWT |
-| GET | /api/auth/me | Bearer | Profil user aktif |
-| POST | /api/auth/logout | Bearer | Logout JWT |
-| GET | /api/media | Public | Daftar media |
-| GET | /api/media/{id} | Public | Detail media |
-| POST | /api/media | Creator/Admin | Tambah media |
-| POST/PATCH | /api/media/{id} | Creator/Admin | Ubah media |
-| DELETE | /api/media/{id} | Creator/Admin | Hapus media |
+| POST | `/api/auth/register` | Public | Registrasi user |
+| POST | `/api/auth/login` | Public | Login dan menerima JWT |
+| GET | `/api/auth/me` | Bearer | Profil user aktif |
+| POST | `/api/auth/logout` | Bearer | Logout |
+| GET | `/api/media` | Public | Daftar media |
+| GET | `/api/media/{id}` | Public | Detail media |
+| POST | `/api/media` | Creator/Admin | Tambah media |
+| POST/PATCH | `/api/media/{id}` | Creator/Admin | Ubah media |
+| DELETE | `/api/media/{id}` | Creator/Admin | Hapus media |
 
-Gunakan `FlipPlay.postman_collection.json` untuk pengujian endpoint.
-
-## Kendala/yang belum selesai
-
-- Development Challenge UAP belum dapat ditentukan karena paket soal individual tidak tersedia pada PDF/pesan yang diberikan.
-- Koneksi MySQL XAMPP saat ini bermasalah pada tabel privilege; aplikasi lokal telah diverifikasi memakai MySQL Laragon aktif pada port 3306.
-- Deployment Railway/Vercel belum dilakukan.
-- Validasi browser dan Postman untuk seluruh endpoint perlu dijalankan pada sesi demonstrasi.
-- Modul 3 PHP/OOP CLI tersedia di `module3-php-oop-demo.php`.
-- Repository belum dipush/deployment belum dilakukan karena membutuhkan akun dan remote GitHub.
-
-## Demo accounts
-
-- User: `user@flipplay.local` / `password123`
-- Creator: `creator@flipplay.local` / `password123`
+API dapat diperiksa langsung di `http://127.0.0.1:8000/api/media`.
 
